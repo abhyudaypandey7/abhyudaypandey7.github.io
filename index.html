@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="description" content="SilentWisdom — thoughtful work, ideas, and experiments.">
+  <title>SilentWisdom — thoughtful work</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f4f1eb;--ink:#202722;--muted:#727970;--green:#315c45;--line:#d9d8cf;--lime:#c9e27d;--serif:Georgia,'Times New Roman',serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 48px));margin:auto}.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:11px;font-size:15px;font-weight:800;letter-spacing:-.04em}.mark{display:grid;place-items:center;width:34px;height:34px;background:var(--green);border-radius:50%;color:var(--lime);font-family:var(--serif);font-size:19px}.nav{display:flex;gap:34px;color:#555d55;font-size:13px}.nav a:hover,.text-link:hover{color:var(--green)}.nav .contact{padding:11px 16px;border:1px solid #b9beb4;border-radius:4px;color:var(--ink)}.hero{padding:100px 0 92px;display:grid;grid-template-columns:1.15fr .85fr;gap:7%;align-items:center}.eyebrow,.section-kicker{font:11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.14em;color:var(--green)}.eyebrow{display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:22px;height:1px;background:var(--green)}h1{font-size:clamp(54px,8vw,96px);line-height:.98;letter-spacing:-.085em;margin:24px 0 22px;font-weight:600}h1 span{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--green);letter-spacing:-.075em}.intro{font-size:17px;line-height:1.8;color:#5e655e;max-width:510px}.actions{display:flex;align-items:center;gap:25px;margin-top:34px;font-size:13px;font-weight:700}.button{background:var(--green);color:white;padding:15px 20px;border-radius:3px}.button:hover{background:#244833}.text-link{border-bottom:1px solid #a7aea4;padding-bottom:4px}.hero-art{min-height:330px;position:relative;display:grid;place-items:center}.orb{width:min(300px,75vw);aspect-ratio:1;border:1px solid #b6c2ac;border-radius:50%;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 48%,#dfe6d5 0,#dfe6d5 37%,transparent 37.5%)}.orb:before,.orb:after{content:'';position:absolute;border:1px solid #bcc6b6;border-radius:50%;inset:12%;transform:rotate(-35deg) scaleX(.5)}.orb:after{transform:rotate(35deg) scaleX(.5)}.sun{width:13px;height:13px;background:#c1d77c;border-radius:50%;box-shadow:0 0 32px 12px #c1d77c66;z-index:1}.orbit-label{position:absolute;right:-6px;bottom:28px;background:var(--paper);padding:8px 11px;font:10px 'DM Mono',monospace;letter-spacing:.08em;color:var(--muted)}.note{position:absolute;left:0;top:10%;font:italic 17px var(--serif);color:var(--green);transform:rotate(-8deg)}.rule{border:0;border-top:1px solid var(--line);margin:0}.work{padding:76px 0 92px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:30px}.section-head h2{font-size:36px;letter-spacing:-.06em;margin:12px 0 0;font-weight:600}.section-head p{font-size:13px;color:var(--muted);margin:0 0 4px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{border:1px solid var(--line);padding:22px 22px 24px;min-height:208px;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-4px);border-color:#aab79f}.card-top{display:flex;justify-content:space-between;color:var(--green);font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em}.arrow{font-size:17px}.card h3{font-size:19px;letter-spacing:-.04em;margin:29px 0 8px}.card p{font-size:13px;line-height:1.65;color:var(--muted);margin:0}.card .tag{margin-top:auto;padding-top:19px;font:10px 'DM Mono',monospace;color:#848a80}.quote{background:#e8e8de;padding:68px 0}.quote-inner{max-width:800px;margin:auto;text-align:center}.quote-mark{font:48px var(--serif);color:var(--green);line-height:.7}.quote blockquote{font:clamp(23px,3.4vw,35px)/1.35 var(--serif);letter-spacing:-.03em;margin:22px 0;color:#394239}.quote cite{font:10px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.13em;color:var(--muted);font-style:normal}.footer{padding:27px 0;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:11px 'DM Mono',monospace}.footer-links{display:flex;gap:20px}.footer a:hover{color:var(--green)}
+    @media(max-width:760px){.wrap{width:min(100% - 36px,560px)}.topbar{height:70px}.nav{gap:16px}.nav a:not(.contact){display:none}.hero{padding:70px 0 60px;grid-template-columns:1fr;gap:25px}.hero-art{min-height:260px;grid-row:1}.orb{width:230px}.note{left:7%;top:9%}h1{font-size:64px;margin-top:20px}.intro{font-size:15px}.work{padding:58px 0 66px}.section-head{display:block}.section-head p{margin-top:10px}.cards{grid-template-columns:1fr}.card{min-height:180px}.card h3{margin-top:20px}.quote{padding:54px 22px}.footer{gap:14px;align-items:flex-start;flex-direction:column}.footer-links{gap:15px}}
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#top" aria-label="SilentWisdom home"><span class="mark">s</span><span>SilentWisdom</span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="#about">About</a><a href="#work">Selected work</a><a class="contact" href="https://github.com/silentwisdom7">GitHub ↗</a></nav>
+  </header>
+  <main id="top">
+    <section class="wrap hero" id="about">
+      <div>
+        <div class="eyebrow">A quiet corner of the internet</div>
+        <h1>Think deeply.<br><span>Make simply.</span></h1>
+        <p class="intro">Welcome to SilentWisdom. This is a home for ideas taking shape, things made with care, and notes from the learning along the way.</p>
+        <div class="actions"><a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a><a class="text-link" href="https://github.com/silentwisdom7">Find me on GitHub ↗</a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><span class="note">still becoming</span><div class="orb"><span class="sun"></span><span class="orbit-label">IDEAS IN ORBIT · 01</span></div></div>
+    </section>
+    <hr class="rule">
+    <section class="wrap work" id="work">
+      <div class="section-head"><div><div class="section-kicker">A few things in motion</div><h2>Selected work</h2></div><p>Projects, experiments &amp; curiosities</p></div>
+      <div class="cards">
+        <a class="card" href="https://github.com/silentwisdom7"><div class="card-top"><span>01 / Research</span><span class="arrow">↗</span></div><h3>Ideas &amp; explorations</h3><p>A space for questions worth following and the paths they open up.</p><span class="tag">THINKING · LEARNING</span></a>
+        <a class="card" href="https://github.com/silentwisdom7"><div class="card-top"><span>02 / Building</span><span class="arrow">↗</span></div><h3>Small things, made well</h3><p>Tools and projects shaped by curiosity, care, and a little persistence.</p><span class="tag">PROJECTS · EXPERIMENTS</span></a>
+        <a class="card" href="https://github.com/silentwisdom7"><div class="card-top"><span>03 / Notes</span><span class="arrow">↗</span></div><h3>What I’m learning</h3><p>Thoughts gathered along the way, shared in the hope they prove useful.</p><span class="tag">NOTES · PERSPECTIVES</span></a>
+      </div>
+    </section>
+    <section class="quote"><div class="quote-inner"><div class="quote-mark">“</div><blockquote>Wisdom often begins with the patience to pay attention.</blockquote><cite>A note to self</cite></div></section>
+  </main>
+  <footer class="wrap footer"><span>© 2026 SilentWisdom · Made with intention</span><div class="footer-links"><a href="https://github.com/silentwisdom7">GitHub ↗</a><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
