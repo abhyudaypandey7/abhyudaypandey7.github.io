@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constructing the Connectivity Carcass in Polylogarithmically Many Flows · My Notes</title>
+  <style>* { box-sizing: border-box; }
+body { margin: 0; background: #faf8f3; color: #242521; font: 1.2rem/1.65 Georgia, serif; }
+main { max-width: 66ch; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.4rem 5rem; }
+h1, h2 { line-height: 1.15; font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(2.8rem, 8vw, 4.2rem); margin: .5em 0; }
+h2 { margin-top: 2em; font-size: 1.8rem; }
+a { color: #275e4c; text-underline-offset: .2em; }
+nav { font: 1rem/1.5 system-ui, sans-serif; }
+ul { list-style: none; padding: 1rem 0; border-top: 1px solid #c9c9bd; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="/">My Notes</a></nav>
+<article>
+<h1>Constructing the Connectivity Carcass in Polylogarithmically Many Flows</h1>
+<time datetime="2026-12-04">December 4, 2026</time>
+<p>Join four vertices in a path, <i>s</i> — <i>u</i> — <i>v</i> — <i>t</i>, with one unit of capacity on each edge. Mark the two endpoints as terminals. To disconnect them, we can cut any one of the three edges. All three choices cost the same and produce the same terminal split. But where do the two middle vertices go?</p>
+<p>On the side containing <i>s</i>, the three possibilities are {<i>s</i>}, {<i>s</i>, <i>u</i>}, and {<i>s</i>, <i>u</i>, <i>v</i>}. Either middle vertex can change sides. Their choices are linked, though. Putting <i>v</i> with <i>s</i> forces <i>u</i> to come along. Putting <i>u</i> with <i>s</i> leaves <i>v</i> free.</p>
+<h2>What a terminal split leaves open</h2>
+<p>In a larger undirected graph, a minimum terminal cut is a cheapest cut with at least one terminal on each side. A compact graph called a Steiner cactus represents every way such a cut can divide the terminals. For the path above, it records just one split.</p>
+<p>The connectivity carcass, introduced by Dinitz and Vainshtein, also describes what happens to the original vertices. Its <em>skeleton</em> is the terminal cactus. Its <em>flesh</em> groups vertices that stay together in every minimum terminal cut into units and keeps the edges between those units. A unit that can switch sides while the terminals stay fixed projects to a path in the skeleton. The carcass records this projection and how the edges meet the unit. Together, these data preserve dependencies like the one between <i>u</i> and <i>v</i>.</p>
+<h2>How several cuts share one flow</h2>
+<p>A construction by Baswana and Pandey uses a number of maximum-flow computations linear in the number of terminals. Abhyuday Pandey’s manuscript asks how many more flows it takes to build the full carcass once the terminal cactus is available. The saving begins with a chain of terminal sets, each contained in the one before it, each realised by a minimum cut.</p>
+<p>Choose a source terminal in the smallest set and a sink terminal outside the largest. Every cut in the chain separates this pair. Sending a single maximum flow between them leaves a residual graph that encodes every minimum cut for the pair, including all the cuts in the chain. Two passes over its strongly connected components find the interval of splits on which each component can switch sides.</p>
+<p>The algorithm also batches work across chains. It breaks a tree derived from the skeleton into paths and processes paths at the same depth together. Their terminal groups are disjoint, and each original vertex appears in at most two of the corresponding maximal shores. That limited overlap lets one flow call handle many path problems while keeping the auxiliary graph comparable in size to the input.</p>
+<h2>What the bound buys</h2>
+<p>For a connected undirected graph with positive integer capacities and <i>p</i> terminals, the manuscript gives a deterministic construction from a faithful terminal cactus using O(log<sup>2</sup>(2 + <i>p</i>)) additional exact maximum-flow calls. Combining this with a randomized cactus construction and an almost-linear-time flow algorithm gives an almost-linear running time from the original graph, with high probability, for polynomially bounded capacities.</p>
+<p>The resulting structure takes linear space. A reader can specify the terminals on one side, require some original vertices to join them, and keep others out. In time linear in the number of vertices and edges, the query returns the smallest minimum-cut shore satisfying those choices or reports that they are infeasible. On the four-vertex path, asking for <i>u</i> in and <i>v</i> out returns {<i>s</i>, <i>u</i>}. Reversing those two requirements gives no solution.</p>
+<p><a href="Connectivity_Carcass_Manuscript.pdf">Read the full manuscript (PDF)</a> · <a href="https://github.com/abhyudaypandey7/TheoreticalCS/tree/main/connectivity-carcass">Reference implementation and worked examples</a></p>
+</article>
+</main>
+</body>
+</html>
